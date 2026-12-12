@@ -3,7 +3,10 @@
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/controller/HomeController.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/controller/PatientController.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/dto/LoginDto.java
+/home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/dto/PatientApiDto.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/dto/PatientDto.java
+/home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/ApiKeyHelper.java
+/home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/CdnHelper.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/PatientHelper.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/SessionKeys.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/WebHelper.java

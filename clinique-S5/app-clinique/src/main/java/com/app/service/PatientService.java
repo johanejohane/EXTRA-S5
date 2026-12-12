@@ -7,6 +7,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.app.dto.PatientApiDto;
 import com.app.dto.PatientDto;
 import com.app.helper.PatientHelper;
 import com.app.helper.SessionKeys;
@@ -22,7 +23,7 @@ public class PatientService {
     private final UtilisateurRepository utilisateurRepository;
 
     public PatientService(PatientRepository patientRepository, UtilisateurRepository utilisateurRepository)
-             {
+    {
         this.patientRepository = patientRepository;
         this.utilisateurRepository = utilisateurRepository;
     }
@@ -35,6 +36,17 @@ public class PatientService {
     @Transactional(readOnly = true)
     public Optional<Patient> getPatient(int id) {
         return patientRepository.findById(id);
+    }
+    /** API : tous les patients (utilisé par le programme autonome qui génère les QR codes). */
+    @Transactional(readOnly = true)
+    public List<PatientApiDto> getAll() {
+        return patientRepository.findAll().stream().map(PatientApiDto::from).toList();
+    }
+
+    /** API : un patient par son id (utilisé par la page PHP ouverte depuis le QR code). */
+    @Transactional(readOnly = true)
+    public Optional<PatientApiDto> findById(int id) {
+        return patientRepository.findById(id).map(PatientApiDto::from);
     }
 
     /** Crée l'utilisateur (rôle patient, mot de passe hashé) puis sa fiche patient, dans une seule transaction. */

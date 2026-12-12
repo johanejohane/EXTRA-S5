@@ -1,9 +1,12 @@
 com/app/repository/UtilisateurRepository.class
 com/app/helper/SessionKeys.class
+com/app/helper/ApiKeyHelper.class
 com/app/service/UtilisateurService.class
+com/app/helper/CdnHelper.class
 com/app/helper/WebHelper.class
 com/app/service/PatientService.class
 com/app/service/EmailDejaUtiliseException.class
+com/app/dto/PatientApiDto.class
 com/app/repository/PatientRepository.class
 com/app/helper/PatientHelper.class
 com/app/model/Utilisateur.class

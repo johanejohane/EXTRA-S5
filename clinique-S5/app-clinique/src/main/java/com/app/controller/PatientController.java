@@ -2,12 +2,16 @@ package com.app.controller;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.context.ApplicationContext;
 
+import com.app.dto.PatientApiDto;
 import com.app.dto.PatientDto;
+import com.app.helper.ApiKeyHelper;
+import com.app.helper.CdnHelper;
 import com.app.helper.PatientHelper;
 import com.app.helper.SessionKeys;
 import com.app.helper.WebHelper;
@@ -19,6 +23,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import johane.annotation.Auth;
 import johane.annotation.MonController;
+import johane.annotation.RestController;
 import johane.annotation.UrlMapping;
 import johane.util.ModAndView;
 
@@ -136,8 +141,41 @@ public class PatientController {
         }
         ModAndView mav = new ModAndView("detailPatient", null);
         mav.addValue("patient", patient.get());
+          // URL du QR code sur le CDN : http://{cdn.base-url}/patient/{id}/qrcode/{id}-qrcode.jpeg
+        String cdnBaseUrl = ctx.getEnvironment().getProperty("cdn.base-url");
+        mav.addValue("qrUrl", CdnHelper.qrCodeUrl(cdnBaseUrl, patient.get().getId()));
         return mav;
     }
+     // ---------- API JSON (clé X-API-Key, pas de session) ----------
+    /** Pour le programme autonome : liste de tous les patients. */
+    @RestController
+    @UrlMapping("/api/patients/getAll")
+    public List<PatientApiDto> getAll(ApplicationContext ctx, HttpServletRequest request,
+            HttpServletResponse response) throws IOException {
+        if (!ApiKeyHelper.verifier(ctx, request, response)) {
+            return null;
+        }
+        return ctx.getBean(PatientService.class).getAll();
+    }
+
+
+      /** Pour la page PHP ouverte depuis le QR code : un patient par son id. */
+    @RestController
+    @UrlMapping("/api/patients/findById")
+    public PatientApiDto findById(ApplicationContext ctx, int id, HttpServletRequest request,
+            HttpServletResponse response) throws IOException {
+        if (!ApiKeyHelper.verifier(ctx, request, response)) {
+            return null;
+        }
+        Optional<PatientApiDto> patient = ctx.getBean(PatientService.class).findById(id);
+        if (patient.isEmpty()) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Patient introuvable");
+            return null;
+        }
+        return patient.get();
+    }
+
+
 
     // ---------- commun ----------
 
