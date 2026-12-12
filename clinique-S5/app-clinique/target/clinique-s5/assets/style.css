@@ -104,3 +104,7 @@ th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: 
 .details { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 18px 0; }
 .details dt { color: var(--muted); font-size: .9rem; }
 .details dd { margin: 0; font-weight: 500; }
+
+.qr-block { margin: 18px 0; text-align: center; }
+.qr-img { width: 180px; height: 180px; background: #fff; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.qr-attente { display: none; }

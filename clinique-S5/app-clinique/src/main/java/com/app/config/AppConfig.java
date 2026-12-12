@@ -1,3 +1,4 @@
+
 package com.app.config;
 
 import javax.sql.DataSource;
@@ -23,7 +24,10 @@ import com.zaxxer.hikari.HikariDataSource;
 @Configuration
 @ComponentScan(basePackages = { "com.app.repository", "com.app.service" })
 @EnableTransactionManagement
-@PropertySource("classpath:db.properties")
+@PropertySource({
+    "classpath:db.properties",
+    "classpath:app.properties"
+})
 public class AppConfig {
 
     @Bean(destroyMethod = "close")
@@ -46,6 +50,4 @@ public class AppConfig {
     public PlatformTransactionManager transactionManager(DataSource dataSource) {
         return new DataSourceTransactionManager(dataSource);
     }
-
-  
 }

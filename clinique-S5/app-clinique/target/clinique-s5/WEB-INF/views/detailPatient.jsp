@@ -15,6 +15,14 @@
         <dd><c:out value="${patient.dateCreationFormatee}" /></dd>
     </dl>
 
+    <c:if test="${not empty qrUrl}">
+        <div class="qr-block">
+            <img class="qr-img" src="<c:out value='${qrUrl}' />" alt="QR code du patient"
+                 onerror="this.style.display='none'; document.getElementById('qr-attente').style.display='block';">
+            <p id="qr-attente" class="muted qr-attente">QR code pas encore généré (le programme autonome le crée au prochain passage).</p>
+        </div>
+    </c:if>
+
     <div class="actions">
         <a class="btn btn-primary" href="${base}/patients/modifier?id=${patient.id}">Modifier</a>
         <a class="btn" href="${base}/patients">Retour à la liste</a>

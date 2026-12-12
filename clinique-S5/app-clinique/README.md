@@ -1,4 +1,4 @@
-# app-clinique — Sprint 1 (médecins / patients)
+# clinique-s5 — Sprints 1 et 2 (médecins / patients / QR codes)
 
 Application web construite avec **mini-framework-johane** (@MonController, @UrlMapping, @Auth, ModAndView, MySession, Binder).
 
@@ -46,3 +46,16 @@ chmod +x deploy.sh
 
 Pour exécuter le script SQL sur la base existante `clinique` : `./deploy.sh --init-db`.
 Le WAR et le contexte sont nommés `clinique-s5` ; le script ne remplace que cette application dans Tomcat.
+
+## Sprint 2 : API et QR codes
+
+| Méthode | URL | Accès | Rôle |
+|---------|-----|-------|------|
+| GET | `/api/patients/getAll` | en-tête `X-API-Key` | JSON : tous les patients (pour le programme autonome) |
+| GET | `/api/patients/findById?id=` | en-tête `X-API-Key` | JSON : un patient (pour la page PHP du QR code) |
+
+Réglages dans `src/main/resources/app.properties` : `cdn.base-url` (URL du CDN) et `api.key` (clé d'API, à changer).
+La fiche patient (`/patients/detail?id=`) affiche le QR code depuis `{cdn.base-url}/patient/{id}/qrcode/{id}-qrcode.jpeg`.
+
+Installation du programme autonome, de la page PHP et d'Apache : voir `SPRINT2.md` à la racine du projet.
+
