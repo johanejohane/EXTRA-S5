@@ -10,6 +10,7 @@
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/PatientHelper.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/SessionKeys.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/helper/WebHelper.java
+/home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/messaging/MessageHandler.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/model/Patient.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/model/Utilisateur.java
 /home/johane/tomcat/webapps/EXTRA-S5/clinique-S5/app-clinique/src/main/java/com/app/repository/PatientRepository.java

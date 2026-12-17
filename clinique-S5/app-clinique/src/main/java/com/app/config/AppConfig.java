@@ -22,7 +22,8 @@ import com.zaxxer.hikari.HikariDataSource;
  * via le paramètre ApplicationContext (ctx.getBean(MonService.class)).
  */
 @Configuration
-@ComponentScan(basePackages = { "com.app.repository", "com.app.service" })
+// @ComponentScan(basePackages = { "com.app.repository", "com.app.service" })
+@ComponentScan(basePackages = { "com.app.repository", "com.app.service", "com.app.messaging" })
 @EnableTransactionManagement
 @PropertySource({
     "classpath:db.properties",
