@@ -18,6 +18,9 @@ import com.app.helper.WebHelper;
 import com.app.model.Patient;
 import com.app.service.EmailDejaUtiliseException;
 import com.app.service.PatientService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.app.messaging.MessageHandler;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -30,6 +33,7 @@ import johane.util.ModAndView;
 /** CRUD des patients : réservé aux médecins. */
 @MonController
 public class PatientController {
+    private static final Logger LOG = LoggerFactory.getLogger(PatientController.class);
 
     private static final Map<String, String> MESSAGES = Map.of(
             "cree", "Patient créé avec succès.",
@@ -68,7 +72,9 @@ public class PatientController {
 
         if (erreurs.isEmpty()) {
             try {
-                ctx.getBean(PatientService.class).creer(dto);
+                // ctx.getBean(PatientService.class).creer(dto);
+                int patientId = ctx.getBean(PatientService.class).creer(dto); // transaction validée au retour
+                notifierCreation(ctx, patientId);
                 WebHelper.redirect(request, response, "/patients?success=cree");
                 return null;
             } catch (EmailDejaUtiliseException e) {
@@ -79,6 +85,18 @@ public class PatientController {
     }
 
     // ---------- Update ----------
+        /**
+     * Producer : annonce le nouveau patient dans la file RabbitMQ (qrgen en génère le QR code).
+     * Un broker arrêté ne doit jamais empêcher la création : on journalise, et « synchro » rattrapera.
+     */
+    private void notifierCreation(ApplicationContext ctx, int patientId) {
+        String queue = ctx.getEnvironment().getProperty("rabbitmq.queue", "patients");
+        try {
+            ctx.getBean(MessageHandler.class).send(queue, Map.of("id", patientId));
+        } catch (RuntimeException e) {
+            LOG.error("Patient {} créé mais message non envoyé à la file '{}' : {}", patientId, queue, e.toString());
+        }
+    }
 
     @Auth(roles = SessionKeys.ROLE_MEDECIN)
     @UrlMapping("/patients/modifier")
@@ -141,12 +159,14 @@ public class PatientController {
         }
         ModAndView mav = new ModAndView("detailPatient", null);
         mav.addValue("patient", patient.get());
-          // URL du QR code sur le CDN : http://{cdn.base-url}/patient/{id}/qrcode/{id}-qrcode.jpeg
+        // URL du QR code sur le CDN :
+        // http://{cdn.base-url}/patient/{id}/qrcode/{id}-qrcode.jpeg
         String cdnBaseUrl = ctx.getEnvironment().getProperty("cdn.base-url");
         mav.addValue("qrUrl", CdnHelper.qrCodeUrl(cdnBaseUrl, patient.get().getId()));
         return mav;
     }
-     // ---------- API JSON (clé X-API-Key, pas de session) ----------
+
+    // ---------- API JSON (clé X-API-Key, pas de session) ----------
     /** Pour le programme autonome : liste de tous les patients. */
     @RestController
     @UrlMapping("/api/patients/getAll")
@@ -158,8 +178,7 @@ public class PatientController {
         return ctx.getBean(PatientService.class).getAll();
     }
 
-
-      /** Pour la page PHP ouverte depuis le QR code : un patient par son id. */
+    /** Pour la page PHP ouverte depuis le QR code : un patient par son id. */
     @RestController
     @UrlMapping("/api/patients/findById")
     public PatientApiDto findById(ApplicationContext ctx, int id, HttpServletRequest request,
@@ -174,8 +193,6 @@ public class PatientController {
         }
         return patient.get();
     }
-
-
 
     // ---------- commun ----------
 

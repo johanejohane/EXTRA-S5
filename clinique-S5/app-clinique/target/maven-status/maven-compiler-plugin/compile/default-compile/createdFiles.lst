@@ -1,3 +1,4 @@
+com/app/messaging/MessageHandler.class
 com/app/repository/UtilisateurRepository.class
 com/app/helper/SessionKeys.class
 com/app/helper/ApiKeyHelper.class
